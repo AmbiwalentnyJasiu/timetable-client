@@ -1,0 +1,210 @@
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.controls {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.controls form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.controls input,
+.controls select {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  min-width: 250px;
+  font-size: 1rem;
+  background-color: white;
+  color: #213547;
+}
+
+.controls select option {
+  color: #213547;
+  background-color: white;
+}
+
+.controls button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: #646cff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.1s;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.controls button:hover {
+  background-color: #535bf2;
+}
+
+.controls button:active {
+  transform: translateY(1px);
+}
+
+.controls button[type="button"] {
+  background-color: #ffffff;
+  color: #213547;
+  border: 1px solid #ccc;
+}
+
+.controls button[type="button"]:hover {
+  background-color: #f0f0f0;
+}
+
+/* Timetable Cards Layout */
+.timetable-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 25px;
+  padding: 10px;
+}
+
+/* Specific requirement: Saturday on left, Sunday on right */
+@media (min-width: 1000px) {
+  .timetable-cards-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.day-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+}
+
+.day-header {
+  background-color: #333;
+  color: #fff;
+  padding: 15px 20px;
+  text-align: center;
+}
+
+.day-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.class-list {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.class-item {
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 6px solid #ccc;
+  display: flex;
+  gap: 15px;
+  transition: transform 0.2s;
+}
+
+.class-item:hover {
+  transform: scale(1.02);
+}
+
+.class-time {
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  color: #444;
+}
+
+.class-details {
+  flex: 1;
+}
+
+.class-subject {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.class-info {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Different background colors depending on type of classes */
+.type-lecture {
+  background-color: #e3f2fd;
+  border-left-color: #2196f3;
+}
+
+.type-lab {
+  background-color: #f1f8e9;
+  border-left-color: #8bc34a;
+}
+
+.type-project {
+  background-color: #fff3e0;
+  border-left-color: #ff9800;
+}
+
+.type-exercise {
+  background-color: #f3e5f5;
+  border-left-color: #9c27b0;
+}
+
+.type-seminar {
+  background-color: #e0f2f1;
+  border-left-color: #009688;
+}
+
+.type-default {
+  background-color: #f5f5f5;
+  border-left-color: #9e9e9e;
+}
+
+.no-entries, .error, .no-classes {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-top: 50px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.no-classes {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: #666;
+  box-shadow: none;
+  border: 1px dashed #ccc;
+  background-color: #fafafa;
+}
+
+.error {
+  color: #d32f2f;
+  border: 1px solid #ffcdd2;
+  background-color: #ffebee;
+}
