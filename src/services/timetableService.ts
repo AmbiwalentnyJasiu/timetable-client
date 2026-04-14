@@ -1,6 +1,6 @@
 import type { TimetableEntry } from "../types/timetable";
 
-const BASE_URL = "https://localhost:7254";
+const BASE_URL = import.meta.env.VITE_BASE_URL || "https://localhost:7254";
 
 export const timetableService = {
   async getTimetable(): Promise<TimetableEntry[]> {
@@ -23,7 +23,10 @@ export const timetableService = {
     return response.json();
   },
 
-  async getGroupWeekendTimetable(group: string, date: string): Promise<any> {
+  async getGroupWeekendTimetable(
+    group: string,
+    date: string,
+  ): Promise<TimetableEntry[]> {
     const response = await fetch(
       `${BASE_URL}/timetable/group/${encodeURIComponent(group)}/weekend/${encodeURIComponent(date)}`,
     );
